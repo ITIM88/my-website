@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auvita: ประเมินสุขภาพและวางแผนชีวิตประจำวัน</title>
+<meta name="theme-color" content="#c8161d">
+<meta name="description" content="หมอดิจิทัลประจำตัว ประเมินสุขภาพ รับคำแนะนำ และตารางชีวิตประจำวัน">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Auvita">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#2b1215;--mute:#6b4f52;--line:#f4dfe0;--brand:#c8161d;--brand2:#ef4444;--bi:#fff;--soft:#fff5f5;--good:#1b8a4b;--ok:#b87a00;--bad:#c23b2e;--sh:0 6px 20px rgba(200,22,29,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun",Tahoma,sans-serif;font-size:20px;line-height:1.65}
+.hero{background:linear-gradient(135deg,#fff3f1 0%,#ffe1de 50%,#ffeedd 100%);position:relative;overflow:hidden;color:var(--brand);padding:28px 18px 64px;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:230px;height:230px;right:-60px;top:-90px;background:rgba(239,68,68,.15)}
+.hero::after{width:170px;height:170px;left:-50px;bottom:-70px;background:rgba(242,140,27,.20)}
+.hero>*{position:relative}
+.hero h1{margin:0;font-size:1.9rem;font-weight:800;line-height:1.3}
+.hero p{margin:6px auto 0;max-width:520px;font-size:1.02rem;opacity:.95}
+.hero .ic{font-size:3rem;line-height:1}
+main{max-width:720px;margin:-44px auto 0;padding:0 16px 48px}
+h2{font-size:1.4rem;margin:0 0 6px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-bottom:18px;box-shadow:var(--sh)}
+.prog{display:flex;gap:6px;margin-bottom:14px}.prog i{flex:1;height:8px;border-radius:6px;background:var(--soft)}.prog i.on{background:var(--brand)}
+.stp{color:var(--mute);font-size:.95rem;margin-bottom:2px}
+.q{margin:20px 0 0}.q>b{display:block;font-weight:600;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opts button{font:inherit;font-size:1.02rem;padding:14px 10px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.35}
+.opts button.on{background:var(--brand);border-color:var(--brand);color:var(--bi);font-weight:600}
+input[type=number],input[type=time],textarea{width:100%;font:inherit;font-size:1.15rem;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:4px solid var(--brand);outline-offset:2px}
+input[type=email],input[type=text]{width:100%;font:inherit;font-size:1.15rem;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input[type=email]:focus,input[type=text]:focus{outline:4px solid var(--brand);outline-offset:2px}
+.lg{text-align:center;padding:30px 22px}.lg .q{text-align:left}
+.lgi{width:76px;height:76px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px}
+.who{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 14px;font-weight:600}
+.who button{flex:none;font:inherit;font-size:.95rem;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+select,input[type=date]{width:100%;font:inherit;font-size:1.1rem;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+select:focus,input[type=date]:focus{outline:4px solid var(--brand);outline-offset:2px}
+.tabs{display:flex;gap:8px;margin:0 0 14px}.tabs button{flex:1;font:inherit;font-size:1rem;font-weight:600;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.3}.tabs button.on{background:var(--brand);border-color:var(--brand);color:var(--bi)}
+.pcard{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;text-align:left}.pcard h3{margin:0 0 2px;font-size:1.15rem}.pm{color:var(--mute);font-size:.95rem}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:.9rem;font-weight:600;background:var(--soft);color:var(--ink);border:1px solid var(--line)}.badge.warn{background:#fff3d6;color:#6b4300;border-color:#f0c868}.badge.late{background:#fde3e1;color:#8e0f1a;border-color:#f2a6a0}
+.pcard button.del{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:8px}
+.psum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.psum div{background:var(--soft);border-radius:14px;padding:12px;text-align:center}.psum b{display:block;font-size:1.3rem}
+@media print{.tabs,.who,#pform,.del,#ppr{display:none!important}}
+#out .card:nth-of-type(1),#pol .card:nth-of-type(1){--ac:#c8161d;--acd:#8e0f1a}
+#out .card:nth-of-type(2){--ac:#12a87e;--acd:#0a6b4f}
+#out .card:nth-of-type(3){--ac:#f28c1b;--acd:#9a5200}
+#out .card:nth-of-type(4),#pol .card:nth-of-type(2){--ac:#2f80ed;--acd:#1e4fb0}
+#out .card:nth-of-type(5){--ac:#7a4fd6;--acd:#4e2c9b}
+#out .card:nth-of-type(6){--ac:#e0356f;--acd:#a3144a}
+#out .card,#pol .card{border-top:6px solid var(--ac,#c8161d)}
+#out .card h2,#pol .card h2{color:var(--acd,#8e0f1a)}
+#out .doc em{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,#fff);font-size:1.4rem}
+#out .sch b{color:var(--acd)}
+#out .bar:nth-of-type(3) u{background:linear-gradient(90deg,#c8161d,#ff7a6b)}
+#out .bar:nth-of-type(4) u{background:linear-gradient(90deg,#12a87e,#6fe0b5)}
+#out .bar:nth-of-type(5) u{background:linear-gradient(90deg,#f28c1b,#ffc46b)}
+#out .bar:nth-of-type(6) u{background:linear-gradient(90deg,#2f80ed,#7fb5ff)}
+#out .bar:nth-of-type(7) u{background:linear-gradient(90deg,#7a4fd6,#b79cf5)}
+#out .bar:nth-of-type(8) u{background:linear-gradient(90deg,#e0356f,#ff8fb3)}
+#out .bar:nth-of-type(9) u{background:linear-gradient(90deg,#0e9aa7,#6fd8e0)}
+#out .scale div:nth-child(1){background:#d9f5e7}#out .scale div:nth-child(2){background:#e4f0ff}#out .scale div:nth-child(3){background:#fff0d6}#out .scale div:nth-child(4){background:#fde3e1}
+#wiz{border-top:6px solid var(--brand)}
+.prog i.on{background:linear-gradient(90deg,var(--brand),#f28c1b)}
+.opts button.on{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+#login{border-top:6px solid var(--brand);background:linear-gradient(180deg,#fff3f1,#fff 45%)}
+.lgi{background:linear-gradient(135deg,#ffd9d6,#ffe9cf)}
+.tabs button.on{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.side{display:none}
+.guide{position:fixed;z-index:50;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:210px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.gb{pointer-events:auto;position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 56px 10px 12px;font-size:14px;line-height:1.5;color:var(--ink);box-shadow:0 8px 20px rgba(142,15,26,.16);margin:0 4px 12px 0}
+.gb::after{content:"";position:absolute;bottom:-9px;right:38px;width:14px;height:14px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.gs{position:absolute;top:2px;right:30px;border:0;background:none;font-size:16px;line-height:1;cursor:pointer;padding:4px;box-shadow:none}
+.gx{position:absolute;top:2px;right:4px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:4px;box-shadow:none}
+.gd{pointer-events:auto;cursor:pointer;width:86px;border:0;background:none;padding:0;box-shadow:none;animation:bob 3.4s ease-in-out infinite}
+.gd svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(142,15,26,.2))}
+.guide.off .gb{display:none}
+@media (prefers-reduced-motion:reduce){.gd{animation:none}}
+@media (min-width:1340px){.guide{width:190px;right:calc(50% - 470px - 200px)}.gd{width:130px}.sr{display:none!important}}
+@media (min-width:1340px){.side{display:block;position:fixed;bottom:16px;width:160px;z-index:0;pointer-events:none}.side svg{height:auto;filter:drop-shadow(0 8px 8px rgba(142,15,26,.18));animation:bob 3.6s ease-in-out infinite}.sl{left:calc(50% - 470px - 190px)}.sr{right:calc(50% - 470px - 190px)}.sr svg{animation-delay:-1.6s}body:has(#pol:not(.hide)) .side{display:none}}
+body #out .card:nth-of-type(2) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M6 44Q6 31 22 31Q38 31 38 44Z' fill='white' stroke='rgb(240,196,200)' stroke-width='1.5'/%3E%3Cpath d='M17 32l5 7 5-7z' fill='rgb(255,217,194)'/%3E%3Ccircle cx='22' cy='20' r='13' fill='rgb(255,217,194)'/%3E%3Cpath d='M9.5 18Q10 5 22 5Q34 5 34.5 18Q29 11 22 11Q15 11 9.5 18z' fill='white' stroke='rgb(240,196,200)' stroke-width='1.5'/%3E%3Cpath d='M20.5 6h3v2h2v3h-2v2h-3v-2h-2V8h2z' fill='rgb(217,36,42)'/%3E%3Ccircle cx='17' cy='21' r='1.8' fill='rgb(58,31,24)'/%3E%3Ccircle cx='27' cy='21' r='1.8' fill='rgb(58,31,24)'/%3E%3Cellipse cx='13.5' cy='25' rx='2.4' ry='1.6' fill='rgb(255,163,171)'/%3E%3Cellipse cx='30.5' cy='25' rx='2.4' ry='1.6' fill='rgb(255,163,171)'/%3E%3Cpath d='M18.5 25.5q3.5 3.5 7 0' stroke='rgb(168,50,60)' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M15 33q-3 5 2 7' stroke='rgb(217,36,42)' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+body #out .card:nth-of-type(6) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M6 44Q6 31 22 31Q38 31 38 44Z' fill='rgb(255,143,179)'/%3E%3Cpath d='M17 32l5 7 5-7z' fill='rgb(255,217,194)'/%3E%3Ccircle cx='22' cy='20' r='13' fill='rgb(255,217,194)'/%3E%3Cpath d='M9 22Q6 4 22 4Q38 4 35 22Q33 11 22 11Q11 11 9 22z' fill='rgb(90,51,38)'/%3E%3Ccircle cx='22' cy='4' r='4' fill='rgb(90,51,38)'/%3E%3Ccircle cx='17' cy='21' r='1.8' fill='rgb(58,31,24)'/%3E%3Ccircle cx='27' cy='21' r='1.8' fill='rgb(58,31,24)'/%3E%3Cellipse cx='13.5' cy='25' rx='2.4' ry='1.6' fill='rgb(255,163,171)'/%3E%3Cellipse cx='30.5' cy='25' rx='2.4' ry='1.6' fill='rgb(255,163,171)'/%3E%3Cpath d='M18.5 25.5q3.5 3.5 7 0' stroke='rgb(168,50,60)' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 33v5M19.5 35.5h5' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.mascot{display:flex;justify-content:center;margin-bottom:4px}
+.mascot svg{filter:drop-shadow(0 8px 8px rgba(142,15,26,.25));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.mascot svg{animation:none}}
+.btn{box-shadow:0 4px 0 #8e0f1a,0 10px 16px rgba(200,22,29,.22);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8e0f1a}
+.btn.alt,.btn.alt:active{box-shadow:0 3px 0 var(--line)}
+.btn:disabled{opacity:.6}
+.opts button,.tabs button{box-shadow:0 3px 0 var(--line)}
+.opts button.on,.tabs button.on{box-shadow:0 3px 0 #8e0f1a}
+#out .card,#pol .card,#wiz,#login{box-shadow:0 10px 24px rgba(142,15,26,.08),0 2px 0 var(--line)}
+#out .card h2::before,#pol .card h2::before{content:"";display:inline-block;width:44px;height:44px;vertical-align:-12px;margin-right:10px;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+#out .card:nth-of-type(1) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(255,226,99)'/%3E%3Cstop offset='1' stop-color='rgb(245,158,11)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M22 3l5.6 11.6 12.7 1.7-9.3 8.8 2.4 12.6L22 31.4 10.6 37.7l2.4-12.6-9.3-8.8 12.7-1.7z' fill='url(%23a)' stroke='rgb(217,119,6)' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='22' r='1.8' fill='rgb(92,40,0)'/%3E%3Ccircle cx='26' cy='22' r='1.8' fill='rgb(92,40,0)'/%3E%3Cpath d='M19 26q3 3 6 0' stroke='rgb(92,40,0)' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='15' cy='11' rx='6' ry='2.6' fill='white' opacity='.45' transform='rotate(-20 15 11)'/%3E%3C/svg%3E")}
+#out .card:nth-of-type(3) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(255,120,90)'/%3E%3Cstop offset='1' stop-color='rgb(200,22,29)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M22 12c-5-4-14-1-14 9 0 9 6 16 10 16 2 0 2-1 4-1s2 1 4 1c4 0 10-7 10-16 0-10-9-13-14-9z' fill='url(%23a)'/%3E%3Cpath d='M22 11c0-4 2-7 6-8 0 4-2 7-6 8z' fill='rgb(52,168,83)'/%3E%3Ccircle cx='17' cy='24' r='1.7' fill='rgb(70,10,15)'/%3E%3Ccircle cx='27' cy='24' r='1.7' fill='rgb(70,10,15)'/%3E%3Cpath d='M19 28q3 3 6 0' stroke='rgb(70,10,15)' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='13' cy='20' rx='2' ry='4.5' fill='white' opacity='.45' transform='rotate(15 13 20)'/%3E%3C/svg%3E")}
+#out .card:nth-of-type(4) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(127,181,255)'/%3E%3Cstop offset='1' stop-color='rgb(47,128,237)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='9' cy='9' r='5' fill='rgb(245,158,11)'/%3E%3Ccircle cx='35' cy='9' r='5' fill='rgb(245,158,11)'/%3E%3Ccircle cx='22' cy='23' r='17' fill='url(%23a)' stroke='rgb(30,79,176)' stroke-width='2'/%3E%3Ccircle cx='22' cy='23' r='12' fill='white'/%3E%3Cpath d='M22 15v8l5 3' stroke='rgb(30,79,176)' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")}
+#out .card:nth-of-type(5) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(183,156,245)'/%3E%3Cstop offset='1' stop-color='rgb(122,79,214)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='22' cy='22' r='18' fill='url(%23a)'/%3E%3Cellipse cx='16' cy='19' rx='3' ry='4' fill='white'/%3E%3Cellipse cx='28' cy='19' rx='3' ry='4' fill='white'/%3E%3Ccircle cx='16.8' cy='20' r='1.6' fill='rgb(60,30,120)'/%3E%3Ccircle cx='28.8' cy='20' r='1.6' fill='rgb(60,30,120)'/%3E%3Cpath d='M14 28q8 8 16 0' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='15' cy='11' rx='6' ry='2.6' fill='white' opacity='.45' transform='rotate(-20 15 11)'/%3E%3C/svg%3E")}
+#pol .card:nth-of-type(1) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(255,122,107)'/%3E%3Cstop offset='1' stop-color='rgb(200,22,29)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M22 3l15 5v11c0 10-6 18-15 22C13 37 7 29 7 19V8z' fill='url(%23a)'/%3E%3Cpath d='M15 21l5 5 9-10' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='15' cy='11' rx='6' ry='2.6' fill='white' opacity='.45' transform='rotate(-20 15 11)'/%3E%3C/svg%3E")}
+#pol .card:nth-of-type(2) h2::before{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(127,181,255)'/%3E%3Cstop offset='1' stop-color='rgb(47,128,237)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='9' y='7' width='26' height='33' rx='5' fill='url(%23a)'/%3E%3Crect x='16' y='3' width='12' height='8' rx='3' fill='rgb(30,79,176)'/%3E%3Cpath d='M15 20h14M15 26h14M15 32h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.nav{display:flex;gap:10px;margin-top:24px}
+.btn{font:inherit;font-weight:800;font-size:1.2rem;padding:16px 20px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--bi);cursor:pointer;flex:2}
+.btn.alt{background:var(--soft);color:var(--ink);flex:1;border:1px solid var(--line)}
+.err{color:var(--bad);font-weight:600;margin-top:12px;min-height:1.5em}
+.dial{width:200px;height:200px;border-radius:50%;margin:10px auto 14px;display:grid;place-items:center}
+.dial div{width:156px;height:156px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1}
+.dial b{font-size:3.6rem;font-weight:800}.dial small{font-size:1rem;color:var(--mute)}
+.grade{text-align:center;font-size:1.5rem;font-weight:800}
+.bar{margin:14px 0}.bar>span{display:flex;justify-content:space-between;font-weight:600;font-size:1rem}
+.bar i{display:block;height:14px;border-radius:8px;background:var(--soft);margin-top:4px;overflow:hidden}
+.bar u{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:8px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.82rem;text-align:center;margin-top:16px}
+.scale div{padding:8px 4px;border-radius:10px;background:var(--soft)}
+.doc{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.doc:first-of-type{border-top:0}.doc em{font-style:normal;font-size:1.6rem;flex:none}
+.sch{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.sch:first-of-type{border-top:0}
+.sch b{color:var(--brand);font-size:1.15rem}.sch span{display:block;color:var(--mute);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{font:inherit;font-size:.95rem;padding:10px 14px;border:1px solid var(--brand);border-radius:99px;background:var(--soft);color:var(--ink);cursor:pointer}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.msg{padding:12px 16px;border-radius:18px;max-width:92%;white-space:pre-wrap;font-size:1.02rem}
+.msg.u{align-self:flex-end;background:var(--brand);color:var(--bi);border-bottom-right-radius:4px}
+.msg.d{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.ask{display:flex;gap:8px}.ask textarea{flex:1;min-height:56px;resize:vertical}.ask .btn{flex:none;padding:0 20px}
+#fv{width:100%;border-radius:18px;margin-top:12px;transform:scaleX(-1);background:#000;max-height:60vh;object-fit:cover}
+.sc{font-size:2rem;font-weight:800;color:var(--brand)}
+.note{font-size:.88rem;color:var(--mute)}
+.hide{display:none}
+@media print{.hero,.nav,#chatbox,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div class="side sl" aria-hidden="true"><svg viewBox="0 0 160 230" width="160"><ellipse cx="80" cy="224" rx="52" ry="6" fill="#000" opacity=".12"/><path d="M26 222V148Q26 122 80 122Q134 122 134 148V222Z" fill="#fff" stroke="#f0c4c8" stroke-width="3"/><path d="M64 123L80 154L96 123Z" fill="#ffd9c2"/><path d="M62 124Q54 176 80 176Q106 176 98 124" stroke="#555" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="80" cy="178" r="7" fill="#cfd6dd" stroke="#555" stroke-width="3"/><rect x="102" y="170" width="22" height="22" rx="4" fill="#fff5f5" stroke="#f0c4c8" stroke-width="2"/><path d="M110 175h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#d9242a" transform="translate(-2 -2) scale(.9)"/><circle cx="80" cy="78" r="42" fill="#ffd9c2"/><path d="M38 74Q36 30 80 30Q124 30 122 74Q108 50 80 50Q52 50 38 74Z" fill="#5a3326"/><circle cx="80" cy="22" r="14" fill="#5a3326"/><rect x="52" y="36" width="56" height="12" rx="6" fill="#fff" stroke="#f0c4c8" stroke-width="2"/><path d="M77 38h6v3h3v6h-3v3h-6v-3h-3v-6h3z" fill="#d9242a" transform="translate(0 -2) scale(1 .9)"/><ellipse cx="65" cy="80" rx="5" ry="7" fill="#3a1f18"/><ellipse cx="95" cy="80" rx="5" ry="7" fill="#3a1f18"/><circle cx="67" cy="77" r="2" fill="#fff"/><circle cx="97" cy="77" r="2" fill="#fff"/><ellipse cx="54" cy="94" rx="7" ry="4.5" fill="#ffa3ab" opacity=".8"/><ellipse cx="106" cy="94" rx="7" ry="4.5" fill="#ffa3ab" opacity=".8"/><path d="M70 96Q80 108 90 96Z" fill="#a8323c"/></svg></div>
+<div class="side sr" aria-hidden="true"></div>
+<div class="hero"><div class="mascot" aria-hidden="true"><svg width="104" height="104" viewBox="0 0 200 200"><defs><radialGradient id="mh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a90"/><stop offset=".55" stop-color="#e32a2f"/><stop offset="1" stop-color="#a80f16"/></radialGradient><radialGradient id="ms" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="190" rx="52" ry="8" fill="url(#ms)"/><path d="M32 100Q8 92 12 66" stroke="#d9242a" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M168 104Q190 114 188 138" stroke="#d9242a" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="12" cy="64" r="9" fill="#ffb3b8"/><circle cx="188" cy="140" r="9" fill="#ffb3b8"/><path d="M100 178C20 124 8 72 38 42C63 17 93 27 100 57C107 27 137 17 162 42C192 72 180 124 100 178Z" fill="url(#mh)"/><ellipse cx="64" cy="52" rx="18" ry="9" fill="#fff" opacity=".45" transform="rotate(-30 64 52)"/><ellipse cx="80" cy="88" rx="8" ry="11" fill="#3a0a10"/><ellipse cx="120" cy="88" rx="8" ry="11" fill="#3a0a10"/><circle cx="83" cy="83" r="3.2" fill="#fff"/><circle cx="123" cy="83" r="3.2" fill="#fff"/><ellipse cx="62" cy="108" rx="10" ry="6" fill="#ffb3b8" opacity=".85"/><ellipse cx="138" cy="108" rx="10" ry="6" fill="#ffb3b8" opacity=".85"/><path d="M87 106Q100 130 113 106Z" fill="#7a0f18"/><path d="M93 117Q100 124 107 117Q100 112 93 117Z" fill="#ff7a8a"/></svg></div><div style="display:flex;align-items:center;justify-content:center;gap:14px"><svg width="64" height="64" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="40" stroke="#8E0F1A" stroke-width="14" stroke-linecap="round" stroke-dasharray="205 46.3" transform="rotate(-12 60 60)"/><rect x="54" y="42" width="12" height="36" rx="3" fill="#5C0A12"/><rect x="42" y="54" width="36" height="12" rx="3" fill="#5C0A12"/><circle cx="88.3" cy="31.7" r="10" fill="#5C0A12"/></svg><h1 style="font-family:Outfit,sans-serif;font-weight:600;font-size:54px;letter-spacing:-0.03em;color:#5C0A12;line-height:1;margin:0;padding-bottom:4px">auvita</h1></div><p>หมอดิจิทัลประจำตัวคุณ ตอบคำถามไม่กี่ข้อ รับคะแนนสุขภาพ คำแนะนำ ตารางชีวิตประจำวัน และถามเพิ่มได้</p></div>
+<main>
+<div id="login" class="card lg">
+<div class="lgi"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8161d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+<h2>เข้าสู่ระบบ</h2>
+<p class="note" style="margin:0">ใส่ชื่อและอีเมล เพื่อให้แอปจำคุณได้ในเครื่องนี้</p>
+<div class="q"><b>ชื่อที่ให้เรียก</b><input id="ln" type="text" autocomplete="name" placeholder="เช่น คุณสมชาย"></div>
+<div class="q"><b>อีเมล</b><input id="le" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="err" id="lerr" role="alert"></div>
+<div class="nav"><button class="btn" id="lgo" style="flex:1">เข้าสู่ระบบ</button></div>
+<div class="nav" style="margin-top:10px"><button class="btn alt" id="lskip" style="flex:1">ข้ามไปก่อน</button></div>
+<p class="note" style="margin:16px 0 0">ชื่อและอีเมลเก็บไว้ในเครื่องนี้เท่านั้น ไม่มีรหัสผ่าน และไม่ส่งไปที่ใด</p>
+</div>
+<div id="who" class="who hide"><span id="wn"></span><button id="lout">ออกจากระบบ</button></div>
+<div id="tabs" class="tabs hide"><button id="t1" class="on">ประเมินสุขภาพ</button><button id="t2">กรมธรรม์ของฉัน</button></div>
+<div id="wiz" class="card hide"></div>
+<div id="out" class="hide"></div>
+<div id="pol" class="hide">
+<div class="card"><h2>กรมธรรม์ของฉัน</h2><p class="note" style="margin:0">เก็บข้อมูลประกันไว้ที่เดียว และเตือนเมื่อใกล้ครบกำหนดต่ออายุ ข้อมูลเก็บในเครื่องนี้เท่านั้น แอปนี้ไม่ใช่บริษัทประกันหรือตัวแทนประกัน</p><div id="plist"></div><div class="nav"><button class="btn alt" id="ppr" style="flex:1">พิมพ์รายการกรมธรรม์</button></div></div>
+<div class="card" id="pform"><h2>เพิ่มกรมธรรม์</h2>
+<div class="q"><b>ประเภท</b><select id="pt"><option value="health">ประกันสุขภาพ</option><option value="life">ประกันชีวิต</option><option value="acc">ประกันอุบัติเหตุ</option><option value="ci">ประกันโรคร้ายแรง</option><option value="other">อื่นๆ</option></select></div>
+<div class="q"><b>บริษัทประกัน</b><input id="pc" type="text" placeholder="ชื่อบริษัท"></div>
+<div class="q"><b>วันครบกำหนดต่ออายุ</b><input id="pd" type="date"></div>
+<div class="row"><div class="q"><b>ทุนประกัน (บาท)</b><input id="pa" type="number" inputmode="numeric" min="0" placeholder="ไม่บังคับ"></div><div class="q"><b>เบี้ยต่อปี (บาท)</b><input id="pp" type="number" inputmode="numeric" min="0" placeholder="ไม่บังคับ"></div></div>
+<div class="q"><b>หมายเหตุ</b><input id="pn" type="text" placeholder="เช่น ผู้รับผลประโยชน์ หรือเบอร์ตัวแทน"></div>
+<div class="err" id="perr" role="alert"></div><div class="nav"><button class="btn" id="padd" style="flex:1">บันทึกกรมธรรม์</button></div></div>
+</div>
+<p class="note">แอปนี้ให้ความรู้เบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยโรค หากมีอาการผิดปกติหรือมีโรคประจำตัว ควรปรึกษาแพทย์</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var A={},L={},step=0;
+var SP=[["walk","เดินเร็ว"],["run","วิ่งเหยาะ"],["bike","ปั่นจักรยาน"],["swim","ว่ายน้ำ"],["yoga","โยคะ ยืดเหยียด"],["tai","ไทเก๊ก รำมวยจีน"],["dance","เต้นแอโรบิก ลีลาศ"],["gym","ยกน้ำหนัก เล่นกล้ามเนื้อ"],["badm","แบด เทนนิส ตะกร้อ ฟุตบอล"],["none","ยังไม่ได้ออกกำลังกาย"]];
+var FD=[["fried","ไก่ทอด หมูทอด ของทอด"],["stirfry","ผัดกะเพรา ข้าวผัด อาหารตามสั่ง"],["noodle","ก๋วยเตี๋ยว บะหมี่"],["somtam","ส้มตำ ยำรสจัด"],["curry","แกงกะทิ แกงเผ็ด"],["bbq","หมูกระทะ ปิ้งย่าง"],["fastfood","ฟาสต์ฟู้ด พิซซ่า"],["processed","ไส้กรอก หมูยอ แหนม"],["rice","ข้าวเหนียว ข้าวขาวปริมาณมาก"],["sweetdrink","น้ำอัดลม ชานม กาแฟเย็น"],["dessert","ขนมหวาน เบเกอรี่"],["steam","ปลานึ่ง ต้มจืด ผักลวก"],["salad","สลัด ผักสด ผลไม้สด"]];
+var S=[
+{t:"ข้อมูลส่วนตัว",q:[
+{k:"sex",l:"เพศ",o:[["m","ชาย"],["f","หญิง"]]},
+{k:"a",l:"อายุ (ปี)",n:[10,110,"เช่น 55"]},
+{k:"h",l:"ส่วนสูง (ซม.)",n:[100,220,"เช่น 165"]},
+{k:"w",l:"น้ำหนัก (กก.)",n:[25,250,"เช่น 62"]}]},
+{t:"สุขภาพและนิสัย",q:[
+{k:"d",l:"โรคประจำตัว (เลือกได้หลายข้อ ถ้าไม่มีไม่ต้องเลือก)",m:[["dm","เบาหวาน"],["bp","ความดันสูง"],["fat","ไขมันสูง"],["heart","โรคหัวใจ"],["kid","โรคไต"],["joint","ปวดเข่า ปวดข้อ"],["gout","เกาต์"],["asthma","หอบหืด ภูมิแพ้"],["bone","กระดูกพรุน"],["liver","โรคตับ ไขมันพอกตับ"],["gerd","กรดไหลย้อน โรคกระเพาะ"],["thy","โรคไทรอยด์"],["stroke","หลอดเลือดสมอง"],["mood","ซึมเศร้า วิตกกังวล"]]},
+{k:"smoke",l:"การสูบบุหรี่",o:[[6,"ไม่สูบ"],[4,"เลิกแล้ว"],[0,"ยังสูบอยู่"]]},
+{k:"alc",l:"การดื่มแอลกอฮอล์",o:[[4,"ไม่ดื่ม"],[3,"นานๆ ครั้ง"],[0,"ดื่มบ่อย"]]}]},
+{t:"การกินอาหาร",q:[
+{k:"veg",l:"กินผักผลไม้",o:[[6,"ทุกวัน"],[3,"บางวัน"],[0,"แทบไม่กิน"]]},
+{k:"sweet",l:"กินหวาน น้ำอัดลม ชานม",o:[[5,"แทบไม่กิน"],[3,"1 ถึง 3 ครั้ง/สัปดาห์"],[0,"เกือบทุกวัน"]]},
+{k:"salt",l:"กินเค็มจัด ทอด หรืออาหารแปรรูป",o:[[5,"แทบไม่กิน"],[3,"1 ถึง 3 ครั้ง/สัปดาห์"],[0,"เกือบทุกวัน"]]},
+{k:"water",l:"ดื่มน้ำเปล่าต่อวัน",o:[[4,"7 แก้วขึ้นไป"],[3,"4 ถึง 6 แก้ว"],[1,"น้อยกว่า 4 แก้ว"]]},
+{k:"fd",l:"เมนูที่กินบ่อย (เลือกได้หลายข้อ)",m:FD}]},
+{t:"การเคลื่อนไหว การนอน และความเครียด",q:[
+{k:"ex",l:"ออกกำลังกายต่อสัปดาห์",o:[[0,"แทบไม่ออก"],[6,"1 ถึง 2 วัน"],[11,"3 ถึง 4 วัน"],[15,"5 วันขึ้นไป"]]},
+{k:"sit",l:"นั่งนานต่อวัน",o:[[5,"น้อยกว่า 4 ชม."],[3,"4 ถึง 8 ชม."],[1,"มากกว่า 8 ชม."]]},
+{k:"sp",l:"กีฬาหรือการออกกำลังกายที่ทำอยู่ หรืออยากทำ (เลือกได้หลายข้อ)",m:SP},
+{k:"s",l:"นอนกี่ชั่วโมงต่อคืน",n:[2,14,"เช่น 6.5"]},
+{k:"sq",l:"คุณภาพการนอน",o:[[5,"หลับสบาย"],[3,"ตื่นกลางคืนบ้าง"],[1,"นอนไม่หลับบ่อย"]]},
+{k:"st",l:"ความเครียดช่วงนี้",o:[[5,"น้อย"],[3,"ปานกลาง"],[1,"มาก"]]},
+{k:"t",l:"ปกติตื่นนอนกี่โมง",tm:1}]}
+];
+function field(q){
+var d=document.createElement("div");d.className="q";var b=document.createElement("b");b.textContent=q.l;d.appendChild(b);
+if(q.o||q.m){var w=document.createElement("div");w.className="opts";
+(q.o||q.m).forEach(function(o){var x=document.createElement("button");x.type="button";x.textContent=o[1];
+var cur=q.m?(A[q.k]||[]).indexOf(o[0])>-1:A[q.k]===o[0];if(cur)x.className="on";
+x.onclick=function(){
+if(q.m){var c=A[q.k]||[],i=c.indexOf(o[0]);i>-1?c.splice(i,1):c.push(o[0]);A[q.k]=c;x.classList.toggle("on")}
+else{A[q.k]=o[0];L[q.k]=o[1];[].forEach.call(w.children,function(y){y.classList.remove("on")});x.className="on"}};
+w.appendChild(x)});d.appendChild(w)}
+else{var i=document.createElement("input");
+if(q.tm){i.type="time";i.value=A[q.k]||"06:00";A[q.k]=i.value}
+else{i.type="number";i.inputMode="decimal";i.step="any";i.min=q.n[0];i.max=q.n[1];i.placeholder=q.n[2];if(A[q.k]!==undefined)i.value=A[q.k]}
+i.oninput=function(){A[q.k]=q.tm?i.value:(i.value===""?undefined:+i.value)};d.appendChild(i)}
+return d}
+function render(){
+var w=$("wiz");w.innerHTML="";
+var p=document.createElement("div");p.className="prog";S.forEach(function(_,i){var e=document.createElement("i");if(i<=step)e.className="on";p.appendChild(e)});w.appendChild(p);
+var s=document.createElement("div");s.className="stp";s.textContent="ขั้นตอนที่ "+(step+1)+" จาก "+S.length;w.appendChild(s);
+var h=document.createElement("h2");h.textContent=S[step].t;w.appendChild(h);
+S[step].q.forEach(function(q){w.appendChild(field(q))});
+var e=document.createElement("div");e.className="err";e.id="err";e.setAttribute("role","alert");w.appendChild(e);var hn=document.createElement("p");hn.className="note";hn.textContent="ไม่อยากตอบข้อไหน กดถัดไปได้เลย แอปจะใช้ค่ากลางๆ แทน ผลจะแม่นขึ้นถ้าตอบครบ";w.appendChild(hn);
+var n=document.createElement("div");n.className="nav";
+if(step>0){var bk=document.createElement("button");bk.className="btn alt";bk.textContent="ย้อนกลับ";bk.onclick=function(){step--;render();window.scrollTo(0,0)};n.appendChild(bk)}
+var nx=document.createElement("button");nx.className="btn";nx.textContent=step==S.length-1?"ดูผลสุขภาพ":"ถัดไป";nx.onclick=next;n.appendChild(nx);w.appendChild(n)}
+function next(){
+var r={a:[10,110],h:[100,220],w:[25,250],s:[2,14]};
+for(var k in r){if(A[k]!==undefined&&(A[k]<r[k][0]||A[k]>r[k][1])){$("err").textContent="ตรวจสอบตัวเลขอีกครั้ง บางช่องอยู่นอกช่วงที่เป็นไปได้";return}}
+if(step<S.length-1){step++;render();window.scrollTo(0,0)}else result()}
+function fmt(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),n=m%60;return (h<10?"0":"")+h+":"+(n<10?"0":"")+n}
+function resetAll(){A={};L={};step=0}
+function result(){var DF={sex:"m",a:40,h:165,w:60,smoke:6,alc:4,veg:3,sweet:3,salt:3,water:3,ex:6,sit:3,s:7,sq:3,st:3,t:"06:00"},B={},sk=[];for(var k in DF){if(A[k]===undefined||A[k]===""||A[k]===null||(typeof A[k]=="number"&&isNaN(A[k]))){B[k]=DF[k];sk.push(k)}else B[k]=A[k]}B.d=A.d||[];B.sp=A.sp||[];B.fd=A.fd||[];result0(B,sk)}
+function result0(A,sk){
+var d=A.d||[],bmi=A.w/Math.pow(A.h/100,2),b,bt;
+var has=function(x){return d.indexOf(x)>-1},risky=A.a>=60||bmi>=30||["heart","joint","stroke","bone","asthma"].some(has);
+if(bmi<17){b=10;bt="ผอมเกินไป"}else if(bmi<18.5){b=15;bt="น้ำหนักค่อนข้างน้อย"}else if(bmi<23){b=20;bt="สมส่วน"}else if(bmi<25){b=15;bt="น้ำหนักเริ่มเกิน"}else if(bmi<30){b=9;bt="น้ำหนักเกิน"}else{b=4;bt="อ้วน"}
+var bw=Math.round(b*1.25);
+var diet=A.veg+A.sweet+A.salt+A.water,act=A.ex+A.sit,s=A.s;
+var sl=(s>=7&&s<=8.5?10:(s>=6&&s<7)||(s>8.5&&s<=9.5)?7:s>=5&&s<6?4:2)+A.sq;
+var hab=A.smoke+A.alc,cd=Math.max(0,5-d.length*2);
+var bars=[["น้ำหนักตามส่วนสูง (BMI)",bw,25],["การกินอาหาร",diet,20],["การเคลื่อนไหว",act,20],["การนอนหลับ",sl,15],["บุหรี่และแอลกอฮอล์",hab,10],["ความเครียด",A.st,5],["โรคประจำตัว",cd,5]];
+var tot=0;bars.forEach(function(x){tot+=x[1]});
+var g,gc;if(tot>=80){g="สุขภาพดีมาก";gc="var(--good)"}else if(tot>=60){g="สุขภาพดี";gc="var(--good)"}else if(tot>=40){g="พอใช้ ควรปรับพฤติกรรม";gc="var(--ok)"}else{g="ควรดูแลด่วน";gc="var(--bad)"}
+var adv=[["⚖️","BMI ของคุณคือ "+bmi.toFixed(1)+" ("+bt+")"+(bmi>=23?" ค่อยๆ ลดน้ำหนักเดือนละ 1 ถึง 2 กก. ไม่ต้องรีบ":bmi<18.5?" เพิ่มโปรตีน เช่น ไข่ ปลา เต้าหู้ และกินให้ครบ 3 มื้อ":" รักษาระดับนี้ไว้ได้เลย")]];
+adv.push(A.ex<6?["🚶","เริ่มจากเดินวันละ 15 นาที แล้วเพิ่มทีละนิด ร่างกายจะแข็งแรงขึ้นเอง"]:A.ex<11?["🚶","ออกกำลังกายให้ได้ 150 นาทีต่อสัปดาห์ ลองเพิ่มเป็น 3 วันก่อน"]:["💪","การออกกำลังกายของคุณดีแล้ว อย่าลืมยืดเส้นก่อนและหลังทุกครั้ง"]);
+var sc=A.sp||[],rec=has("joint")||bmi>=30?"ว่ายน้ำ ปั่นจักรยาน เดินในน้ำ (เบาต่อเข่า)":(has("heart")||has("stroke")||has("bone")||has("asthma")||A.a>=60)?"เดินช้า ไทเก๊ก โยคะเบาๆ (ถามแพทย์ก่อนเริ่ม)":has("dm")?"เดินเร็วหลังอาหาร 15 นาที และเวทเบาๆ 2 วันต่อสัปดาห์":"เดินเร็ว วิ่งเหยาะ ปั่นจักรยาน ว่ายน้ำ";
+adv.push(["🏅","กีฬาที่เหมาะกับคุณ: "+rec]);
+if(risky&&(sc.indexOf("run")>-1||sc.indexOf("badm")>-1))adv.push(["⚠️","วิ่งและกีฬาที่กระโดดหรือเปลี่ยนทิศทางเร็ว อาจกระแทกเข่าและหัวใจ ลองเริ่มจากเดินเร็วหรือปั่นจักรยานก่อน"]);
+if(sc.indexOf("gym")>-1&&(has("bp")||has("heart")||has("stroke")))adv.push(["⚠️","ยกน้ำหนักให้เบา ไม่กลั้นหายใจ เพราะอาจทำให้ความดันพุ่งสูง"]);
+if(A.sit<=1)adv.push(["🪑","นั่งนานเกินไป ลุกยืนหรือเดินทุก 1 ชั่วโมง ครั้งละ 3 ถึง 5 นาที"]);
+adv.push(s<6?["😴","นอนน้อยเกินไป ทำให้ความดันและน้ำตาลคุมยาก พยายามนอนให้ได้ 7 ถึง 8 ชั่วโมง"]:s>9.5?["😴","นอนมากเกินไป ลองตื่นเวลาเดิมทุกวัน และรับแสงแดดยามเช้า"]:["😴","เวลานอนของคุณเหมาะสม รักษาเวลานอนและตื่นให้สม่ำเสมอ"]);
+if(A.sq<=1)adv.push(["🌙","นอนไม่หลับบ่อย ให้งดกาแฟหลังบ่าย 2 โมง ปิดหน้าจอก่อนนอน และหากเป็นต่อเนื่องเกิน 2 สัปดาห์ควรพบแพทย์"]);
+if(A.st<=1)adv.push(["🧘","เครียดมาก ลองหายใจลึกช้าๆ 5 นาที พูดคุยกับคนที่ไว้ใจ ถ้าเครียดจนกินนอนไม่ได้ควรปรึกษาแพทย์"]);
+if(A.sweet<=0||A.salt<=0)adv.push(["🥗","ลดน้ำอัดลม ชานม และของทอดก่อน เปลี่ยนเป็นน้ำเปล่า และเติมผักครึ่งจานทุกมื้อ"]);
+if(A.veg<=0)adv.push(["🥦","กินผักผลไม้ให้ได้อย่างน้อยวันละ 5 กำมือ"]);
+if(A.water<=1)adv.push(["💧","ดื่มน้ำเปล่าเพิ่มทีละแก้ว ให้ได้ 6 ถึง 8 แก้วต่อวัน (ยกเว้นโรคไตหรือหัวใจให้ถามแพทย์)"]);
+if(A.smoke==0)adv.push(["🚭","บุหรี่ส่งผลต่อหัวใจและปอดมาก การเลิกช่วยได้ทุกวัย โทร 1600 สายเลิกบุหรี่แห่งชาติ"]);
+if(A.alc==0)adv.push(["🍺","ดื่มบ่อยเสี่ยงตับและความดัน ลองกำหนดวันงดดื่มอย่างน้อย 3 วันต่อสัปดาห์"]);
+var DD={dm:["🍚","เบาหวาน: ลดข้าวขาว น้ำหวาน ผลไม้หวานจัด และตรวจน้ำตาลตามแพทย์นัด"],bp:["🧂","ความดันสูง: ลดเค็ม งดน้ำปลา ซอส อาหารแปรรูป และวัดความดันที่บ้านสม่ำเสมอ"],fat:["🐟","ไขมันสูง: เลี่ยงของทอด หมูสามชั้น กะทิ เลือกปลาและผักแทน"],heart:["❤️","โรคหัวใจ: ออกกำลังเบาๆ เท่านั้น หากเจ็บแน่นหน้าอกหรือเหนื่อยผิดปกติให้หยุดและพบแพทย์ทันที"],kid:["🩺","โรคไต: ถามแพทย์เรื่องปริมาณน้ำ โปรตีน และเกลือ ก่อนปรับอาหารทุกครั้ง"],joint:["🦵","ปวดเข่า: เลือกว่ายน้ำ ปั่นจักรยานอยู่กับที่ หรือเดินบนพื้นเรียบ เลี่ยงขึ้นลงบันไดบ่อย"],gout:["🦶","เกาต์: ดื่มน้ำมากๆ ลดเครื่องในและเหล้าเบียร์ และไม่ลดน้ำหนักเร็วเกินไป"],asthma:["🌬️","หอบหืดหรือภูมิแพ้: พกยาพ่นเสมอเวลาออกกำลังกาย อบอุ่นร่างกายก่อน และเลี่ยงที่ฝุ่นควัน ดูค่า PM2.5 ก่อนออกนอกบ้าน"],bone:["🦴","กระดูกพรุน: ได้แคลเซียมจากนม ปลาเล็กปลาน้อย เต้าหู้ ผักใบเขียว รับแดดอ่อนตอนเช้า และระวังหกล้ม"],liver:["🍂","โรคตับ: งดแอลกอฮอล์ ลดมันและน้ำตาล ไม่ซื้อยาสมุนไพรหรืออาหารเสริมกินเอง"],gerd:["🔥","กรดไหลย้อน: กินมื้อเล็กหลายมื้อ ไม่นอนหลังกินทันที รออย่างน้อย 3 ชั่วโมง และยกหัวเตียงสูง"],thy:["🦋","ไทรอยด์: ทานยาตรงเวลา ตรวจเลือดตามนัด และไม่ปรับยาเอง"],stroke:["🧠","หลอดเลือดสมอง: คุมความดัน ไขมัน น้ำตาลตามแพทย์สั่ง ออกกำลังเบาๆ มีผู้อยู่ใกล้ หากหน้าเบี้ยว แขนขาอ่อนแรง พูดไม่ชัด โทร 1669 ทันที"],mood:["💙","ซึมเศร้าหรือวิตกกังวล: แดดเช้า การเคลื่อนไหวเบาๆ และการนอนช่วยได้ ควรพบแพทย์ต่อเนื่อง หากมีความคิดทำร้ายตัวเอง โทร 1323 ทันที"]};
+d.forEach(function(k){adv.push(DD[k])});
+var FW={fried:"ปลาย่าง ไก่ต้มหรือนึ่ง",sweetdrink:"น้ำเปล่า ชาไม่หวาน",dessert:"ผลไม้สด",noodle:"ไม่ซดน้ำซุป เพิ่มผัก ลดเส้น",somtam:"ลดน้ำปลาร้าและน้ำตาล เพิ่มผักสด",curry:"แกงส้ม แกงจืด หรือแกงป่า",stirfry:"ผัดน้ำมันน้อย เพิ่มผัก",processed:"ปลา ไข่ต้ม เต้าหู้",rice:"ข้าวกล้อง ลดเหลือ 1 ทัพพีพูน",bbq:"เนื้อไม่ติดมัน เพิ่มผัก ไม่กินส่วนไหม้เกรียม",fastfood:"เมนูอบหรือย่าง ไม่เติมซอส"};
+(A.fd||[]).filter(function(c){return FW[c]}).slice(0,4).forEach(function(c){adv.push(["🍽️",FD.filter(function(o){return o[0]==c})[0][1]+": ลองเปลี่ยนเป็น "+FW[c]])});
+if((A.fd||[]).indexOf("steam")>-1||(A.fd||[]).indexOf("salad")>-1)adv.push(["👍","เมนูที่คุณกินอยู่ดีอยู่แล้ว เช่น ปลานึ่ง ต้มจืด ผักสด กินต่อได้เลย"]);
+var mB="ข้าวต้มปลาใส่ผัก หรือไข่ต้ม 1 ฟอง กับผลไม้",mL="ข้าวสวย 1 ทัพพีพูน ปลานึ่งมะนาว ผัดผักน้ำมันน้อย แกงจืด",mD="ต้มจืดเต้าหู้หมูสับ ผักลวก ข้าวกล้องน้อย",mF="ฝรั่ง ชมพู่ แอปเปิลเขียว ครั้งละ 1 กำมือ",av=[];
+if(has("dm")){mB="ไข่ต้ม 1 ฟอง ข้าวกล้อง 1/2 ถ้วย ผักสด";mD="ปลาย่างหรือนึ่ง ผักลวกหรือผักสด ข้าวกล้อง 1/2 ถ้วย";av.push("น้ำหวาน ขนมหวาน ข้าวเหนียว ผลไม้หวานจัด เช่น ทุเรียน ลำไย")}
+if(has("bp")){mL="ข้าว 1 ทัพพีพูน แกงจืดเต้าหู้ ผัดผักปรุงรสอ่อน ปลาย่างไม่ราดซอส";av.push("น้ำปลา ซอส ปลาร้า ของหมักดอง ไส้กรอก และไม่ซดน้ำซุปหมด")}
+if(has("fat")||has("liver")){mD="ปลานึ่งหรือย่าง ผักต้ม น้ำพริกผักสด ข้าวน้อย";av.push("ของทอด กะทิ หมูสามชั้น หนังสัตว์ เครื่องใน")}
+if(has("gout"))av.push("เครื่องใน น้ำซุปกระดูก อาหารทะเลบางชนิด เหล้า เบียร์");
+if(has("gerd")){mB="ข้าวต้มปลา หรือโจ๊กไม่ใส่ขิงเผ็ด กล้วยสุก";av.push("เผ็ดจัด เปรี้ยวจัด ของทอด กาแฟ ชา และไม่กินใกล้เวลานอน")}
+if(has("kid"))av.push("ถามแพทย์ก่อนเรื่องโปแตสเซียม ฟอสฟอรัส และโปรตีน เมนูด้านบนอาจไม่เหมาะ");
+
+if(A.a>=60)adv.push(["📋","อายุ 60 ปีขึ้นไป ควรตรวจสุขภาพประจำปี และระวังการหกล้ม"]);
+if(tot<40||d.length>=3)adv.push(["👨‍⚕️","ควรไปพบแพทย์เพื่อตรวจร่างกายและวางแผนดูแลสุขภาพอย่างใกล้ชิด"]);
+if(sk.length)adv.unshift(["ℹ️","คุณข้ามข้อมูลบางข้อ ผลนี้ใช้ค่ากลางๆ แทนในข้อที่ไม่ได้ตอบ"+(sk.indexOf("h")>-1||sk.indexOf("w")>-1?" รวมถึง BMI ที่ไม่ใช่ค่าจริง":"")+" กด กรอกใหม่ เพื่อผลที่แม่นยำขึ้น"]);
+var gentle=risky;
+var wk=A.t.split(":"),W=(+wk[0])*60+(+wk[1]),need=Math.max(7,Math.min(s<7?7.5:s,8.5)),bed=W-need*60+1440;
+var spc=sc.filter(function(c){return c!="none"&&!(risky&&(c=="run"||c=="badm"))}),spn=spc.map(function(c){return SP.filter(function(o){return o[0]==c})[0][1]});
+var exT=spn.length?"กีฬาที่คุณเลือก: "+spn.join(", ")+" ประมาณ "+(A.ex>=15?"40 ถึง 45":"20 ถึง 30")+" นาที ค่อยๆ เพิ่มทีละนิด":gentle?"เดินช้าถึงเร็วปานกลาง 20 ถึง 30 นาที หรือแกว่งแขน ยืดเส้น":(A.ex>=15?"ออกกำลังหลัก 40 ถึง 45 นาที สลับคาร์ดิโอและเล่นกล้ามเนื้อ":"เดินเร็วหรือปั่นจักรยาน 30 ถึง 40 นาที เหนื่อยแต่ยังคุยได้");
+var med=d.length?" และทานยาประจำตามแพทย์สั่ง":"";
+var sch=[[W,"ตื่นนอน","ดื่มน้ำเปล่า 1 ถึง 2 แก้ว ยืดเส้นยืดสาย 5 นาที"],[W+30,"ออกกำลังกาย",exT],[W+90,"อาหารเช้า",(d.indexOf("dm")>-1?"ข้าวกล้องน้อย โปรตีน และผัก ไม่ใส่น้ำตาล":"ไข่ นมไม่หวาน ผลไม้ หรือข้าวต้มใส่ผัก")+med],[W+240,"ลุกเดินสั้นๆ","เดิน 5 นาที จิบน้ำ ไม่นั่งติดต่อกันเกิน 1 ชั่วโมง"],[W+360,"อาหารกลางวัน","ผักครึ่งจาน โปรตีนหนึ่งในสี่ ข้าวหนึ่งในสี่"+(d.indexOf("bp")>-1?" ชิมก่อนปรุง ไม่เติมน้ำปลา":"")],[W+420,"พักกลางวัน","งีบไม่เกิน 20 ถึง 30 นาที"],[W+600,"กิจกรรมเบาๆ",A.st<=1?"เดินเล่น ฟังเพลง หรือหายใจลึกๆ คลายเครียด":"เดินเล่น ทำสวน หรือทำงานบ้านเบาๆ"],[W+690,"อาหารเย็น","กินก่อนนอนอย่างน้อย 3 ชั่วโมง เน้นปลา ผัก ต้ม นึ่ง"+med],[bed-90,"ปิดหน้าจอ","อาบน้ำอุ่น อ่านหนังสือ หรือฟังเพลงสบายๆ"],[bed,"เข้านอน","นอนให้ได้ประมาณ "+need+" ชั่วโมง ห้องมืดและเงียบ"]];
+var wb=bars.slice().sort(function(a,b){return a[1]/a[2]-b[1]/b[2]}),nmx=function(x){return x[0].replace(/ \(.*\)/,'')},worst=nmx(wb[0]),best=nmx(wb[wb.length-1]);
+var sumT='สรุปจากหมอนะคะ คะแนนสุขภาพของคุณคือ '+tot+' เต็ม 100 ระดับ'+g+'. '+((sk.indexOf('h')>-1||sk.indexOf('w')>-1)?'ยังไม่มีข้อมูลส่วนสูงหรือน้ำหนัก จึงยังบอกดัชนีมวลกายไม่ได้. ':'ดัชนีมวลกายของคุณคือ '+bmi.toFixed(1)+' อยู่ในเกณฑ์'+bt+'. ')+(worst!==best?'ด้านที่ทำได้ดีคือ'+best+' ส่วนด้านที่ควรดูแลก่อนคือ'+worst+'. ':'')+(d.length?'คุณมีโรคประจำตัว '+d.length+' รายการ ควรไปตามนัดแพทย์และทานยาตามสั่งนะคะ. ':'')+(sk.length?'บางข้อคุณข้ามไป ผลนี้จึงเป็นค่าประมาณค่ะ. ':'')+'เริ่มเปลี่ยนทีละเล็กน้อยตั้งแต่วันนี้ และถ้ามีอาการผิดปกติ ควรไปพบแพทย์จริงนะคะ';
+var sumHtml='<div style="display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;text-align:left"><svg viewBox="0 0 64 64" width="64" height="64" style="flex:none" aria-hidden="true"><path d="M6 64Q6 46 32 46Q58 46 58 64Z" fill="#fff" stroke="#f0c4c8" stroke-width="2"/><path d="M26 47l6 8 6-8z" fill="#ffd9c2"/><path d="M17 40Q10 6 32 6Q54 6 47 40L50 52Q42 50 42 36Q40 16 32 16Q24 16 22 36Q22 50 14 52Z" fill="#4b2e22"/><circle cx="32" cy="30" r="15" fill="#ffd9c2"/><path d="M17 30Q16 10 32 10Q48 10 47 30Q40 18 32 18Q24 18 17 30Z" fill="#4b2e22"/><path d="M25 30q3-4 6 0M33 30q3-4 6 0" stroke="#3a1f18" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="35" rx="3" ry="2" fill="#ffa3ab" opacity=".8"/><ellipse cx="41" cy="35" rx="3" ry="2" fill="#ffa3ab" opacity=".8"/><path d="M28 37Q32 43 36 37Z" fill="#a8323c"/><circle cx="44" cy="15" r="6" fill="#fff" stroke="#f0c4c8" stroke-width="1.5"/><path d="M43 11h2v3h3v2h-3v3h-2v-3h-3v-2h3z" fill="#d9242a"/></svg><div style="flex:1;background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-size:1.02rem;line-height:1.6"><b>หมอสรุปให้ค่ะ</b><br>'+sumT+'<br><button type="button" id="spk" class="btn alt" style="flex:none;font-size:1rem;padding:8px 14px;margin-top:8px">🔊 ฟังสรุป</button></div></div>';
+var H='<div class="card"><h2 style="text-align:center">คะแนนสุขภาพของคุณ</h2><div class="dial" style="background:conic-gradient('+gc+' '+tot*3.6+'deg,var(--soft) 0)"><div><span><b>'+tot+'</b><br><small>เต็ม 100</small></span></div></div><div class="grade" style="color:'+gc+'">'+g+'</div>'+sumHtml;
+bars.forEach(function(x){H+='<div class="bar"><span><span>'+x[0]+'</span><span>'+x[1]+'/'+x[2]+'</span></span><i><u style="width:'+x[1]/x[2]*100+'%"></u></i></div>'});
+H+='<div class="scale"><div>80 ถึง 100<br>ดีมาก</div><div>60 ถึง 79<br>ดี</div><div>40 ถึง 59<br>พอใช้</div><div>0 ถึง 39<br>ดูแลด่วน</div></div></div><div class="card"><h2>คำแนะนำจากคุณหมอดิจิทัล</h2>';
+adv.forEach(function(x){H+='<div class="doc"><em>'+x[0]+'</em><div>'+x[1]+'</div></div>'});
+H+='</div><div class="card"><h2>🍽️ เมนูอาหารแนะนำ</h2>';
+[["เช้า",mB],["กลางวัน",mL],["เย็น",mD],["ผลไม้",mF]].forEach(function(x){H+='<div class="sch"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>'});
+if(av.length)H+='<div class="doc"><em>🚫</em><div>ควรลดหรือเลี่ยง: '+av.join(" / ")+'</div></div>';
+H+='<p class="note">เป็นตัวอย่างทั่วไป หากมีโรคไตหรือแพ้อาหาร ควรปรึกษาแพทย์หรือนักกำหนดอาหารก่อน</p>';
+H+='</div><div class="card"><h2>ตารางชีวิตประจำวันของคุณ</h2>';
+sch.forEach(function(x){H+='<div class="sch"><b>'+fmt(x[0])+'</b><div>'+x[1]+'<span>'+x[2]+'</span></div></div>'});
+H+='</div><div class="card" id="histbox"><h2>📈 คะแนนย้อนหลัง</h2><div id="hl"></div><p class="note" id="hn">กำลังบันทึกคะแนนครั้งนี้...</p></div><div class="card noprint" id="facebox"><h2>📷 เช็กความโทรมของใบหน้า</h2><p class="note" style="margin:0">ถ่ายภาพใบหน้าในที่สว่าง ภาพจะถูกส่งให้ Claude วิเคราะห์เท่านั้น แอปนี้ไม่บันทึกภาพไว้</p><video id="fv" class="hide" autoplay playsinline muted></video><input type="file" id="ff" accept="image/*" capture="user" class="hide"><div class="nav"><button class="btn" id="fo">เปิดกล้อง</button></div><div class="chat" id="fr" aria-live="polite"></div><div class="err" id="fe"></div></div><div class="card" id="chatbox"><h2>💬 ถามคุณหมอดิจิทัลเพิ่มเติม</h2><p class="note" style="margin:0">พิมพ์คำถามเกี่ยวกับผลของคุณ เช่น อาหาร การออกกำลังกาย หรือการนอน</p><div class="chips" id="chips"></div><div class="chat" id="chat" aria-live="polite"></div><div class="ask"><textarea id="qi" placeholder="พิมพ์คำถามที่นี่" rows="2"></textarea><button class="btn" id="qs">ส่ง</button></div><div class="err" id="qe"></div></div><div class="nav noprint"><button class="btn alt" id="re">กรอกใหม่</button><button class="btn" id="pr">พิมพ์ผล</button></div>';
+$("out").innerHTML=H;$("out").className="";$("wiz").className="hide";window.scrollTo(0,0);
+hist({t:Date.now(),tot:tot,c:bars.map(function(x){return x[1]})});
+$("pr").onclick=function(){window.print()};
+var sb=$("spk");if(sb)sb.onclick=function(){var ss=window.speechSynthesis;if(!ss){sb.textContent="เครื่องนี้ยังไม่รองรับเสียง";return}try{if(ss.speaking&&window.__sum){ss.cancel();window.__sum=false;sb.textContent="🔊 ฟังสรุป";return}ss.cancel();var u=new SpeechSynthesisUtterance(sumT);u.lang="th-TH";var vs=ss.getVoices().filter(function(q){return /^th/i.test(q.lang)}),nm=/pattara|niwat|\bmale\b|ชาย/i,v=vs.filter(function(q){return /kanya|premwadee|narisa|google|female|หญิง/i.test(q.name)&&!nm.test(q.name)})[0]||vs.filter(function(q){return !nm.test(q.name)})[0]||vs[0];if(v)u.voice=v;u.rate=.95;u.pitch=1.3;u.onend=u.onerror=function(){window.__sum=false;sb.textContent="🔊 ฟังสรุป"};window.__sum=true;ss.speak(u);sb.textContent="⏹ หยุด"}catch(e){}};if(sb&&!window.__mute&&window.speechSynthesis)sb.onclick();
+$("re").onclick=function(){resetAll();$("out").className="hide";$("wiz").className="card";render();window.scrollTo(0,0)};
+var prof=[];S.forEach(function(st){st.q.forEach(function(q){var v=q.m?(A[q.k]||[]).map(function(c){return q.m.filter(function(o){return o[0]==c})[0][1]}).join(", ")||"ไม่มี":(sk.indexOf(q.k)>-1?"ไม่ได้ตอบ":(L[q.k]||A[q.k]||"ไม่ระบุ"));prof.push(q.l.split(" (")[0]+": "+v)})});
+chat(prof.join("\n")+"\nBMI: "+bmi.toFixed(1)+" ("+bt+")\nคะแนนสุขภาพรวม: "+tot+"/100 ("+g+")\nคะแนนรายหมวด: "+bars.map(function(x){return x[0]+" "+x[1]+"/"+x[2]}).join(", "),bmi>=23);face("นอน "+s+" ชั่วโมงต่อคืน, ความเครียด: "+(L.st||"ไม่ระบุ")+", คะแนนสุขภาพรวม "+tot+"/100")}
+async function hist(rec){
+var hl=$("hl"),hn=$("hn"),done=false;
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
+var to=setTimeout(function(){if(!done)hn.textContent="ยังเชื่อมต่อที่เก็บคะแนนไม่ได้ คะแนนครั้งนี้อาจยังไม่ถูกบันทึก"},10000);
+function end(t){done=true;clearTimeout(to);hn.textContent=t}
+var db=null,us=null,id=null;
+try{db=await claude.use("db");us=await claude.use("user");id=us&&await us.id()}catch(e){}
+if(!db||!id){end("ต้องเปิดผ่านแอป Claude และเข้าสู่ระบบ จึงจะบันทึกคะแนนย้อนหลังได้");return}
+var col=db.collection("data/users/"+id);
+try{await col.doc("s"+rec.t).set(rec)}catch(e){end(e&&e.code=="quota_exceeded"?"ที่เก็บคะแนนเต็มแล้ว บันทึกครั้งนี้ไม่ได้":"บันทึกคะแนนครั้งนี้ไม่สำเร็จ กรุณาลองใหม่ภายหลัง");return}
+var sn;try{sn=await col.orderBy("t","desc").limit(10).get()}catch(e){end("บันทึกแล้ว แต่โหลดคะแนนย้อนหลังไม่สำเร็จ");return}
+var rows=sn.docs.map(function(d){return d.data()}).filter(function(r){return r&&typeof r.tot=="number"&&typeof r.t=="number"});
+var h="";rows.forEach(function(r,i){var p=rows[i+1],df=p?r.tot-p.tot:null,dt=new Date(r.t);
+var lb=dt.toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})+" "+dt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+(i==0?" (ครั้งนี้)":"");
+var ch=df===null?"":df>0?' <small style="color:var(--good)">▲ '+df+'</small>':df<0?' <small style="color:var(--bad)">▼ '+(-df)+'</small>':' <small>เท่าเดิม</small>';
+h+='<div class="bar"><span><span>'+esc(lb)+'</span><span>'+esc(r.tot)+'/100'+ch+'</span></span><i><u style="width:'+Math.max(0,Math.min(100,r.tot))+'%"></u></i></div>'});
+hl.innerHTML=h;
+end(rows.length>1?"แสดง "+rows.length+" ครั้งล่าสุด ลูกศรบอกว่าคะแนนขึ้นหรือลงจากครั้งก่อน คะแนนเก็บไว้เฉพาะในบัญชีของคุณ คนอื่นมองไม่เห็น":"นี่คือคะแนนครั้งแรกที่บันทึกไว้ ลองทำแบบประเมินอีกครั้งในสัปดาห์หน้าเพื่อดูความเปลี่ยนแปลง คะแนนเก็บไว้เฉพาะในบัญชีของคุณ คนอื่นมองไม่เห็น")}
+function chat(ctx,over){
+var hist=[],busy=false,ch=$("chips"),log=$("chat");
+var sug=["ควรกินอะไรดีในแต่ละวัน","ออกกำลังกายแบบไหนเหมาะกับฉัน","จะนอนหลับให้ดีขึ้นได้อย่างไร"];
+sug.push(over?"ลดน้ำหนักควรเริ่มอย่างไร":"ควรไปตรวจสุขภาพอะไรบ้าง");
+function add(c,t){var m=document.createElement("div");m.className="msg "+c;m.textContent=t;log.appendChild(m);return m}
+async function ask(q){
+q=(q||"").trim();if(!q||busy)return;
+var sm;try{sm=await claude.use("sample")}catch(e){sm=null}
+if(!sm){$("qe").textContent="ขณะนี้ยังถามเพิ่มเติมไม่ได้ในเบราว์เซอร์นี้ ลองเปิดหน้านี้ผ่านแอป Claude";return}
+$("qe").textContent="";busy=true;$("qi").value="";add("u",q);var m=add("d","กำลังคิดคำตอบ...");
+var inst="คุณคือคุณหมอดิจิทัลใจดี ตอบเป็นภาษาไทย ใช้คำง่ายๆ ให้ผู้สูงอายุเข้าใจ ตอบสั้นไม่เกิน 150 คำ เป็นข้อความธรรมดา ห้ามใช้มาร์กดาวน์ ให้ความรู้ทั่วไปและคำแนะนำการใช้ชีวิตเท่านั้น ห้ามวินิจฉัยโรคหรือสั่งยา ถ้ามีอาการอันตราย เช่น เจ็บแน่นหน้าอก หายใจลำบาก อ่อนแรงครึ่งซีก หน้าเบี้ยว พูดไม่ชัด ให้แนะนำโทร 1669 หรือไปโรงพยาบาลทันที ถ้าเป็นเรื่องยาหรือโรคเฉพาะ ให้แนะนำปรึกษาแพทย์ ข้อมูลผู้ใช้:\n"+ctx;
+var msgs=[{role:"user",content:inst+"\nพร้อมตอบคำถามแล้วใช่ไหม"},{role:"assistant",content:"พร้อมค่ะ ถามได้เลย"}].concat(hist,[{role:"user",content:q}]);
+try{var r=await sm(msgs,{cache:false,onText:function(x){m.textContent=x.text}});m.textContent=r.text;hist.push({role:"user",content:q},{role:"assistant",content:r.text});if(hist.length>12)hist=hist.slice(-12)}
+catch(e){m.textContent=e&&e.code=="rate_limited"?"ถามถี่เกินไป กรุณารอสักครู่แล้วลองใหม่":"ขออภัย ตอบไม่ได้ในขณะนี้ กรุณาลองใหม่"}
+busy=false}
+sug.forEach(function(s){var x=document.createElement("button");x.textContent=s;x.onclick=function(){ask(s)};ch.appendChild(x)});
+$("qs").onclick=function(){ask($("qi").value)}}
+function face(ctx){
+var v=$("fv"),fo=$("fo"),st=null,fr=$("fr");
+function el(c,t){var d=document.createElement("div");d.className=c;d.textContent=t;fr.appendChild(d);return d}
+function stop(){if(st){st.getTracks().forEach(function(t){t.stop()});st=null}v.classList.add("hide")}
+function shrink(src,w,h){var k=Math.min(1,720/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(src,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,"image/jpeg",0.85)})}
+async function analyze(blob){
+$("fe").textContent="";fr.innerHTML="";
+var sm;try{sm=await claude.use("sample")}catch(e){sm=null}
+var lim=null;try{lim=sm&&await sm.limits()}catch(e){}
+if(!sm||!lim||!lim.images){$("fe").textContent="เบราว์เซอร์นี้ยังวิเคราะห์ภาพไม่ได้ ลองเปิดหน้านี้ผ่านแอป Claude";return}
+var m=el("msg d","กำลังดูภาพ...");fo.disabled=true;
+var pr='คุณคือคุณหมอดิจิทัลใจดี ดูภาพถ่ายใบหน้านี้เพื่อประเมินสัญญาณความเหนื่อยล้าที่มองเห็นได้อย่างทั่วไป เช่น ใต้ตาคล้ำ ตาบวมหรือแดง ผิวหมองหรือซีด ริมฝีปากแห้ง ห้ามวินิจฉัยโรค ห้ามระบุตัวตน ห้ามประเมินความสวย อายุ หรือเชื้อชาติ แสงและกล้องมีผลต่อภาพ ให้บอกข้อจำกัดนี้ในคำแนะนำข้อแรกหากภาพมืดหรือไม่ชัด ถ้าไม่เห็นใบหน้าชัดเจน ให้ตอบ ok เป็น false ข้อมูลผู้ใช้: '+ctx+' ตอบเป็น JSON เท่านั้น รูปแบบ {"ok":true,"score":0-100 (ความสดใสของใบหน้า),"level":"สดใส หรือ ล้าเล็กน้อย หรือ ค่อนข้างโทรม หรือ ล้ามาก","signs":[{"name":"ชื่อสัญญาณ","detail":"อธิบายสั้นๆ"}],"tips":["คำแนะนำสั้นๆ 3 ข้อ"]} ใช้ภาษาไทยง่ายๆ';
+try{var r=await sm.json(pr,{images:[blob],cache:false});fr.innerHTML="";
+if(!r||!r.ok){el("msg d","มองไม่เห็นใบหน้าชัดเจน ลองถ่ายใหม่ในที่สว่าง หันหน้าตรง ไม่สวมแว่นดำหรือหมวกบังหน้า")}
+else{el("sc","ความสดใสของใบหน้า "+r.score+"/100 ("+r.level+")");
+(r.signs||[]).forEach(function(x){el("msg d",x.name+": "+x.detail)});
+(r.tips||[]).forEach(function(x){el("msg d","💡 "+x)});
+el("note","เป็นการประเมินคร่าวๆ จากภาพ ไม่ใช่การวินิจฉัย หากกังวลเรื่องสุขภาพควรพบแพทย์")}}
+catch(e){fr.innerHTML="";$("fe").textContent=e&&e.code=="not_granted"?"ต้องอนุญาตให้ Claude วิเคราะห์ภาพก่อนจึงจะใช้ได้":e&&e.code=="rate_limited"?"ใช้ถี่เกินไป กรุณารอสักครู่":"วิเคราะห์ไม่สำเร็จ กรุณาลองใหม่"}
+fo.disabled=false;fo.textContent="ถ่ายใหม่"}
+fo.onclick=async function(){
+$("fe").textContent="";
+if(st){var b=await shrink(v,v.videoWidth,v.videoHeight);stop();analyze(b);return}
+try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});v.srcObject=st;v.classList.remove("hide");fo.textContent="ถ่ายภาพ"}
+catch(e){stop();$("ff").click()}};
+$("ff").onchange=async function(){var f=this.files[0];if(!f)return;try{var bm=await createImageBitmap(f);analyze(await shrink(bm,bm.width,bm.height))}catch(e){$("fe").textContent="อ่านรูปไม่ได้ กรุณาลองใหม่"}this.value=""}}
+var LK="auvita_profile",mem=null;
+function lp(){try{var r=localStorage.getItem(LK);return r?JSON.parse(r):mem}catch(e){return mem}}
+function sp(p){mem=p;try{if(p)localStorage.setItem(LK,JSON.stringify(p));else localStorage.removeItem(LK)}catch(e){}}
+function show(p){$("login").className="card lg hide";$("wiz").className="card";$("wn").textContent=p?(p.name?"สวัสดี "+p.name:p.email):"ใช้งานแบบไม่ระบุตัวตน";$("lout").textContent=p?"ออกจากระบบ":"เข้าสู่ระบบ";$("who").className="who";$("tabs").className="tabs";updTab()}
+$("lgo").onclick=function(){var n=$("ln").value.trim(),e=$("le").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){$("lerr").textContent="กรุณาใส่อีเมลให้ถูกต้อง เช่น name@example.com";return}$("lerr").textContent="";var p={name:n,email:e};sp(p);show(p)};
+$("le").onkeydown=function(ev){if(ev.key==="Enter")$("lgo").click()};
+$("lskip").onclick=function(){show(null)};
+$("lout").onclick=function(){sp(null);A={};L={};step=0;render();$("who").className="who hide";$("tabs").className="tabs hide";$("pol").className="hide";inPol=false;$("wiz").className="card hide";$("out").className="hide";$("login").className="card lg";$("ln").value="";$("le").value="";window.scrollTo(0,0)};
+var PK="auvita_policies",pmem=[],delId=null,inPol=false,prevOut=false,PT=[["health","ประกันสุขภาพ"],["life","ประกันชีวิต"],["acc","ประกันอุบัติเหตุ"],["ci","ประกันโรคร้ายแรง"],["other","อื่นๆ"]];
+function pload(){try{var r=localStorage.getItem(PK);return r?JSON.parse(r):pmem}catch(e){return pmem}}
+function psave(a){pmem=a;try{localStorage.setItem(PK,JSON.stringify(a))}catch(e){}}
+function dleft(v){var d=new Date(v+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+function tname(k){for(var i=0;i<PT.length;i++)if(PT[i][0]===k)return PT[i][1];return"อื่นๆ"}
+function baht(n){return Number(n).toLocaleString("th-TH")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function updTab(){var n=pload().filter(function(p){return dleft(p.date)<=30}).length;$("t2").textContent=n?"กรมธรรม์ของฉัน ("+n+" ใกล้ครบ)":"กรมธรรม์ของฉัน"}
+function renderPol(){
+var a=pload().slice().sort(function(x,y){return x.date<y.date?-1:1}),box=$("plist");box.textContent="";
+if(!a.length){box.appendChild(el("p","note","ยังไม่มีกรมธรรม์ เพิ่มได้ที่ด้านล่าง"));updTab();return}
+var cov=0,pre=0;a.forEach(function(p){cov+=p.cover||0;pre+=p.prem||0});
+var s=el("div","psum"),c1=el("div"),c2=el("div");c1.appendChild(el("b","",baht(cov)));c1.appendChild(el("span","pm","ทุนประกันรวม (บาท)"));c2.appendChild(el("b","",baht(pre)));c2.appendChild(el("span","pm","เบี้ยรวมต่อปี (บาท)"));s.appendChild(c1);s.appendChild(c2);box.appendChild(s);
+a.forEach(function(p){var d=dleft(p.date),cd=el("div","pcard");cd.appendChild(el("h3","",tname(p.type)+(p.co?" · "+p.co:"")));
+cd.appendChild(el("div","pm","ครบกำหนดต่ออายุ "+new Date(p.date+"T00:00:00").toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})));
+var row=el("div","");row.style.margin="8px 0";row.appendChild(el("span","badge"+(d<0?" late":d<=30?" warn":""),d<0?"เกินกำหนด "+(-d)+" วัน":d===0?"ครบกำหนดวันนี้":"เหลือ "+d+" วัน"));cd.appendChild(row);
+if(p.cover)cd.appendChild(el("div","pm","ทุนประกัน "+baht(p.cover)+" บาท"));
+if(p.prem)cd.appendChild(el("div","pm","เบี้ยต่อปี "+baht(p.prem)+" บาท"));
+if(p.note)cd.appendChild(el("div","pm","หมายเหตุ: "+p.note));
+var db=el("button","del",delId===p.id?"กดอีกครั้งเพื่อยืนยันลบ":"ลบ");db.onclick=function(){if(delId===p.id){psave(pload().filter(function(x){return x.id!==p.id}));delId=null}else delId=p.id;renderPol()};cd.appendChild(db);box.appendChild(cd)});
+updTab()}
+$("padd").onclick=function(){var dt=$("pd").value;if(!dt){$("perr").textContent="กรุณาเลือกวันครบกำหนดต่ออายุ";return}
+var cv=parseFloat($("pa").value),pm=parseFloat($("pp").value);if(cv<0||pm<0){$("perr").textContent="ตัวเลขต้องไม่ติดลบ";return}
+$("perr").textContent="";var a=pload().slice();a.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),type:$("pt").value,co:$("pc").value.trim(),date:dt,cover:isNaN(cv)?0:cv,prem:isNaN(pm)?0:pm,note:$("pn").value.trim()});psave(a);
+$("pc").value="";$("pd").value="";$("pa").value="";$("pp").value="";$("pn").value="";renderPol()};
+$("ppr").onclick=function(){window.print()};
+function view(v){if(v==="p"){if(!inPol)prevOut=$("out").className!=="hide";inPol=true;$("wiz").className="card hide";$("out").className="hide";$("pol").className="";$("t1").className="";$("t2").className="on";renderPol()}else{if(inPol){inPol=false;$("pol").className="hide";if(prevOut)$("out").className="";else $("wiz").className="card"}$("t1").className="on";$("t2").className=""}window.scrollTo(0,0)}
+$("t1").onclick=function(){view("a")};$("t2").onclick=function(){view("p")};
+var p0=lp();
+render();
+if(p0)show(p0);
+})();
+</script>
+<div class="guide" id="guide"><div class="gb" role="status"><button class="gx" id="gx" aria-label="ปิดคำแนะนำ" type="button">×</button><button class="gs" id="gs" type="button" aria-label="เปิดปิดเสียงแนะนำ" title="ปิดเสียงแนะนำ">🔊</button><span id="gtext"></span></div><button class="gd" id="gdoc" type="button" aria-label="คุณหมอผู้ช่วย กดเพื่อดูคำแนะนำถัดไป"><svg viewBox="0 0 160 230"><ellipse cx="80" cy="224" rx="50" ry="6" fill="#000" opacity=".12"/><rect x="56" y="196" width="20" height="24" rx="4" fill="#6b4a3a"/><rect x="84" y="196" width="20" height="24" rx="4" fill="#6b4a3a"/><path d="M52 222q0-6 12-6t12 6zM84 222q0-6 12-6t12 6z" fill="#2b2b33"/><path d="M32 206V146Q32 120 80 120Q128 120 128 146V206Z" fill="#fff" stroke="#f0c4c8" stroke-width="3"/><path d="M66 122L80 150L94 122Z" fill="#ffd9c2"/><path d="M63 124Q55 172 80 176Q105 172 97 124" stroke="#d9242a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="80" cy="178" r="6" fill="#cfd6dd" stroke="#d9242a" stroke-width="3"/><path d="M66 122L80 150L60 138Z M94 122L80 150L100 138Z" fill="#fff" stroke="#f0c4c8" stroke-width="2"/><path d="M38 142Q20 166 34 182" stroke="#f0c4c8" stroke-width="21" stroke-linecap="round" fill="none"/><path d="M38 142Q20 166 34 182" stroke="#fff" stroke-width="17" stroke-linecap="round" fill="none"/><rect x="8" y="178" width="46" height="32" rx="6" fill="#fff" stroke="#f0c4c8" stroke-width="3"/><path d="M21 178v-5q0-5 10-5t10 5v5" stroke="#c9b3b5" stroke-width="3" fill="none"/><path d="M28 186h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#d9242a"/><circle cx="34" cy="182" r="7" fill="#ffd9c2"/><path d="M122 142Q140 130 138 112" stroke="#f0c4c8" stroke-width="21" stroke-linecap="round" fill="none"/><path d="M122 142Q140 130 138 112" stroke="#fff" stroke-width="17" stroke-linecap="round" fill="none"/><g transform="rotate(10 128 150)"><rect x="112" y="126" width="34" height="46" rx="4" fill="#e8f4ff" stroke="#4a90d9" stroke-width="3"/><rect x="122" y="122" width="14" height="8" rx="3" fill="#4a90d9"/><path d="M119 140h20M119 148h20M119 156h12" stroke="#4a90d9" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="139" cy="112" r="7" fill="#ffd9c2"/><circle cx="80" cy="78" r="42" fill="#ffd9c2"/><path d="M35 84Q26 26 80 27Q134 26 125 84L130 134Q112 130 111 102Q108 60 80 58Q52 60 49 102Q48 130 30 134Z" fill="#4b2e22"/><path d="M52 62Q70 44 108 62Q92 52 52 62Z" fill="#4b2e22"/><g transform="translate(100 40)"><circle r="11" fill="#fff" stroke="#f0c4c8" stroke-width="2"/><path d="M-2.5-6h5v3.5h3.5v5h-3.5v3.5h-5v-3.5h-3.5v-5h3.5z" fill="#d9242a"/></g><path d="M55 80l-5-3M105 80l5-3" stroke="#3a1f18" stroke-width="3" stroke-linecap="round"/><path d="M57 82q8-9 16 0M87 82q8-9 16 0" stroke="#3a1f18" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="94" rx="7" ry="4.5" fill="#ffa3ab" opacity=".8"/><ellipse cx="108" cy="94" rx="7" ry="4.5" fill="#ffa3ab" opacity=".8"/><path d="M66 96Q80 114 94 96Z" fill="#a8323c"/><path d="M73 104Q80 110 87 104Q80 100 73 104Z" fill="#ff8f9a"/></svg></button></div>
+<script>(function(){var g=document.getElementById('guide'),t=document.getElementById('gtext'),x=document.getElementById('gx'),d=document.getElementById('gdoc');if(!g||!t)return;var T={login:['สวัสดีค่ะ หมออวิต้าเองนะคะ! ใส่อีเมลเพื่อเริ่ม หรือกดข้ามไปประเมินเลยก็ได้','ข้อมูลของคุณเก็บไว้ในเครื่องนี้เท่านั้นนะคะ'],s1:['เริ่มจากข้อมูลส่วนตัวนะคะ ไม่อยากตอบข้อไหนกดถัดไปได้เลย','ใส่ส่วนสูงกับน้ำหนักจริง หมอจะคำนวณค่าดัชนีมวลกายให้'],s2:['ตอบตามจริงให้ใกล้เคียงที่สุด ผลจะแม่นขึ้นค่ะ','ข้อไหนไม่แน่ใจ ข้ามไปก่อนได้ ไม่เป็นไร'],s3:['ใกล้เสร็จแล้ว! ตอบเรื่องอาหารและการออกกำลังกายได้เลย','เลือกเมนูที่กินบ่อยจะช่วยให้คำแนะนำตรงตัวขึ้น'],s4:['ขั้นสุดท้ายแล้ว กดส่งเพื่อดูคะแนนสุขภาพของคุณได้เลย','ผลนี้เป็นความรู้เบื้องต้น ไม่ใช่การวินิจฉัยโรคนะคะ'],out:['นี่คือคะแนนสุขภาพและคำแนะนำของคุณ เลื่อนลงดูตารางประจำวันได้ค่ะ','สงสัยตรงไหน ถามต่อในช่องแชตด้านล่างได้เลย','มีอาการผิดปกติ ควรไปพบแพทย์จริงนะคะ'],pol:['จดกรมธรรม์ไว้ที่นี่ หมอช่วยนับวันที่เหลือก่อนหมดอายุให้','ข้อมูลกรมธรรม์เก็บในเครื่องนี้ ไม่ได้ส่งไปที่ไหนค่ะ']};var key='',i=0;function vis(id){var e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'&&e.offsetParent!==null}function cur(){if(vis('pol'))return 'pol';if(vis('out'))return 'out';if(vis('wiz')){var m=(document.getElementById('wiz').textContent||'').match(/ขั้นตอนที่\s*(\d+)/);return 's'+(m?m[1]:'1')}return 'login'}var on=true,sp=document.getElementById('gs'),ss=window.speechSynthesis;function say(s){if(!on||!ss||window.__sum)return;try{ss.cancel();var u=new SpeechSynthesisUtterance(s);u.lang='th-TH';var vs=ss.getVoices().filter(function(q){return /^th/i.test(q.lang)}),nm=/pattara|niwat|\bmale\b|ชาย/i,v=vs.filter(function(q){return /kanya|premwadee|narisa|google|female|หญิง/i.test(q.name)&&!nm.test(q.name)})[0]||vs.filter(function(q){return !nm.test(q.name)})[0]||vs[0];if(v)u.voice=v;u.rate=.95;u.pitch=1.3;ss.speak(u)}catch(e){}}function set(){var a=T[key]||T.s1;t.textContent=a[i%a.length];say(t.textContent)}if(sp){if(!ss)sp.style.display='none';else sp.onclick=function(){on=!on;window.__mute=!on;sp.textContent=on?'🔊':'🔇';if(on)say(t.textContent);else try{ss.cancel()}catch(e){}}}document.addEventListener('pointerdown',function(){if(on)say(t.textContent)},{once:true});setInterval(function(){var k=cur();if(k!==key){key=k;i=0;g.classList.remove('off');set()}},400);x.onclick=function(){g.classList.add('off');try{ss&&ss.cancel()}catch(e){}};d.onclick=function(){if(g.classList.contains('off')){g.classList.remove('off')}else{i++;set()}}})();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
